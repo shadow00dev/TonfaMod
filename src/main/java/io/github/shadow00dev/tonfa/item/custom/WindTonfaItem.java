@@ -1,5 +1,6 @@
 package io.github.shadow00dev.tonfa.item.custom;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,14 +34,7 @@ public class WindTonfaItem extends TonfaItem {
                 ItemStack item = player.getItemInHand(hand);
                 item.hurtAndBreak(10, player, hand);
                 player.getCooldowns().addCooldown(item, 100);
-                level.playSound(
-                        null,
-                        player.getX(),
-                        player.getY(),
-                        player.getZ(),
-                        SoundEvents.WIND_CHARGE_THROW,
-                        SoundSource.PLAYERS
-                );
+                level.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_THROW, SoundSource.PLAYERS);
 
 
             }

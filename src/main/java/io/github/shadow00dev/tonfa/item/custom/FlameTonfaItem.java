@@ -25,7 +25,6 @@ public class FlameTonfaItem extends TonfaItem {
     @Override
     public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
         if (hand == InteractionHand.MAIN_HAND) {
-
             if (!player.getCooldowns().isOnCooldown(player.getItemInHand(hand)) && !level.isClientSide()) {
                 Fireball fireball = new SmallFireball(level, player, player.getLookAngle().multiply(0.5, 0.5, 0.5));
                 fireball.setPos(player.getEyePosition().add(player.getLookAngle().multiply(0.5, 0.5, 0.5)).subtract(0,0.2,0));
@@ -34,15 +33,7 @@ public class FlameTonfaItem extends TonfaItem {
                 item.hurtAndBreak(25, player, hand);
                 player.getCooldowns().addCooldown(item, 100);
                 player.playSound(SoundEvents.FIRECHARGE_USE);
-                level.playSound(
-                        null,
-                        player.getX(),
-                        player.getY(),
-                        player.getZ(),
-                        SoundEvents.FIRECHARGE_USE,
-                        SoundSource.PLAYERS
-                );
-
+                level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS);
             }
             player.stopUsingItem();
         }

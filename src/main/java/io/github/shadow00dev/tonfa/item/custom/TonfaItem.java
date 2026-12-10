@@ -143,6 +143,6 @@ public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
 
     @Override
     public boolean supportsEnchantment(@NonNull ItemStack stack, @NonNull Holder<Enchantment> enchantment) {
-        return super.supportsEnchantment(stack, enchantment) || ALLOWED_ENCHANTMENTS.contains(enchantment.getKey());
+        return super.supportsEnchantment(stack, enchantment) || ALLOWED_ENCHANTMENTS.contains(enchantment.keyOrNull());
     }
 }
